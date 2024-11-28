@@ -1,0 +1,80 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2024/11/28 18:15:36 by dkittaya          #+#    #+#              #
+#    Updated: 2024/11/28 18:39:58 by dkittaya         ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
+CC				=	cc
+
+FLAGS			=	-Wall -Wextra -Werror -g3
+
+NAME			=	cub3d
+
+LDLIBS			=	-lft
+
+LIB				= 	libft/libft.a
+
+LIB_PATH		=	-L libft/
+
+LIBFT_INCLUDE	=	-Ilibft/
+
+INCLUDEPATH		=	./include/
+
+SRC_PARSE_PATH	=	./src/parsing/
+
+SRC_EXEC_PATH	=	./src/exec/
+
+OBJ_DIR			=	./obj/
+
+PARSE_FILE		=	main.c
+	
+EXEC_FILE		=	
+
+SRC_PARSE		=	$(addprefix $(SRC_PARSE_PATH), $(PARSE_FILE))
+
+SRC_EXEC		=	$(addprefix $(SRC_EXEC_PATH), $(EXEC_FILE))
+
+OBJ_PARSE		=	$(patsubst $(SRC_PARSE_PATH)%.c, $(OBJ_DIR)%.o, $(SRC_PARSE))
+
+OBJ_EXEC		=	$(patsubst $(SRC_EXEC_PATH)%.c, $(OBJ_DIR)%.o, $(SRC_EXEC))
+
+$(NAME): $(OBJ_PARSE) $(OBJ_EXEC) $(LIB)
+	@$(CC) $(FLAGS) $(OBJ_PARSE) $(OBJ_EXEC) $(LIB_PATH) $(LIBFT_INCLUDE) $(LDLIBS) -o $(NAME)
+	@echo "cub3d compiled."
+	
+$(OBJ_DIR)%.o: $(SRC_PARSE_PATH)%.c | $(OBJ_DIR)
+	@$(CC) $(FLAGS) -I$(INCLUDEPATH) $(LIBFT_INCLUDE) -c $< -o $@
+
+$(OBJ_DIR)%.o: $(SRC_EXEC_PATH)%.c | $(OBJ_DIR)
+	@$(CC) $(FLAGS) -I$(INCLUDEPATH) $(LIBFT_INCLUDE) -c $< -o $@
+
+$(OBJ_DIR):
+	@mkdir -p $(OBJ_DIR)
+
+libft/libft.a:
+	@$(MAKE) -C libft
+
+all: $(NAME)
+
+clean:
+	@rm -f $(OBJ_PARSE) $(OBJ_EXEC)
+	@rmdir $(OBJ_DIR) 2>/dev/null || true
+	@$(MAKE) -C libft clean
+	@echo "cleaned obj."
+	
+fclean: clean
+	@rm -f $(NAME) 
+	@$(MAKE) -C libft fclean
+	@echo "cleaned binary."
+
+re : fclean all
+
+#valgrind --leak-check=full --show-leak-kinds=all --log-file=outfile ./cub3d
+
+.PHONY: clean fclean all re bonus
