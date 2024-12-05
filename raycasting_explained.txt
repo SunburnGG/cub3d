@@ -1,0 +1,16 @@
+Ray Casting :
+
+Le Ray Casting est le fait de lancer des rayons depuis un point de depart vers des directions
+afin de determiner la distance qu'il y a entre le point et un obstacle.
+Pour enfin afficher cet obstacle avec une bonne taille selon la distance parcourue par le rayon.
+Plus l'obstacle est loin, plus il sera petit a l'ecran et s'il est proche, il sera plus grand.
+
+
+Pour ce faire, nous devons envoyer un rayon qui s'arrete lorsque qu'un obstacle a ete trouve
+Nous regarderons ensuite, tous les points intersections horizontal et vertical,
+afin d'en deduire la distance entre le joueur et l'obstacle.
+On prends alors les distances : 
+	Joueur - Dernier point d'intersec horizontal
+	Joueur - Dernier point d'intersec verticale
+Puis, nous les comparerons et garderons la plus petit distance.
+Grace a cette distance, nous pourrons dessiner la colonne de pixels liee a cet obstacle.
