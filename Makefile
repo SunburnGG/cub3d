@@ -6,7 +6,7 @@
 #    By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/11/28 18:15:36 by dkittaya          #+#    #+#              #
-#    Updated: 2024/12/05 15:30:47 by dkittaya         ###   ########.fr        #
+#    Updated: 2024/12/09 17:23:24 by dkittaya         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,13 +14,15 @@ CC				=	cc
 
 FLAGS			=	-Wall -Wextra -Werror -g3
 
-MLX_FLAGS		=	-lmlx - lXext -lX11
+MLX_FLAGS		=	-lmlx -lXext -lX11
 
 NAME			=	cub3d
 
-MLX_PATH		=	-L ./minilibx-linux
+MLX				=	minilibx-linux/libmlx_Linux.a
 
-MLX_INCLUDE		=	-I minilibx-linux
+MLX_PATH		=	-L minilibx-linux/
+
+MLX_INCLUDE		=	-I minilibx-linux/
 
 LDLIBS			=	-lft
 
@@ -40,7 +42,7 @@ OBJ_DIR			=	./obj/
 
 PARSE_FILE		=	main.c
 	
-EXEC_FILE		=	
+EXEC_FILE		=	player.c
 
 SRC_PARSE		=	$(addprefix $(SRC_PARSE_PATH), $(PARSE_FILE))
 
@@ -50,15 +52,15 @@ OBJ_PARSE		=	$(patsubst $(SRC_PARSE_PATH)%.c, $(OBJ_DIR)%.o, $(SRC_PARSE))
 
 OBJ_EXEC		=	$(patsubst $(SRC_EXEC_PATH)%.c, $(OBJ_DIR)%.o, $(SRC_EXEC))
 
-$(NAME): $(OBJ_PARSE) $(OBJ_EXEC) $(LIB)
-	@$(CC) $(FLAGS) $(MLX_FLAGS) $(OBJ_PARSE) $(OBJ_EXEC) $(LIB_PATH) $(LIBFT_INCLUDE) $(LDLIBS) -o $(NAME)
+$(NAME): $(OBJ_PARSE) $(OBJ_EXEC) $(LIB) $(MLX)
+	@$(CC) $(FLAGS) $(OBJ_PARSE) $(OBJ_EXEC) $(LIB_PATH) $(LIBFT_INCLUDE) $(LDLIBS) $(MLX_PATH) $(MLX_INCLUDE) $(MLX_FLAGS) -o $(NAME)
 	@echo "cub3d compiled."
 	
 $(OBJ_DIR)%.o: $(SRC_PARSE_PATH)%.c | $(OBJ_DIR)
-	@$(CC) $(FLAGS) -I$(INCLUDEPATH) $(LIBFT_INCLUDE) -c $< -o $@
+	@$(CC) $(FLAGS) -I$(INCLUDEPATH) $(LIBFT_INCLUDE) $(MLX_INCLUDE) -c $< -o $@
 
 $(OBJ_DIR)%.o: $(SRC_EXEC_PATH)%.c | $(OBJ_DIR)
-	@$(CC) $(FLAGS) -I$(INCLUDEPATH) $(LIBFT_INCLUDE) -c $< -o $@
+	@$(CC) $(FLAGS) -I$(INCLUDEPATH) $(LIBFT_INCLUDE) $(MLX_INCLUDE) -c $< -o $@
 
 $(OBJ_DIR):
 	@mkdir -p $(OBJ_DIR)
