@@ -6,12 +6,14 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/28 18:36:22 by dkittaya          #+#    #+#             */
-/*   Updated: 2024/12/09 17:33:38 by dkittaya         ###   ########.fr       */
+/*   Updated: 2024/12/10 01:43:11 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_H
 # define CUB3D_H
+
+# define DEBUG 0
 
 # define WIDTH 1280
 # define HEIGHT 720
@@ -38,13 +40,16 @@ typedef struct s_player
 {
 	float	x;
 	float	y;
+	float	angle;
 	bool	key_up;
 	bool	key_down;
 	bool	key_left;
 	bool	key_right;
+	bool	rota_left;
+	bool	rota_right;
 }				t_player;
 
-typedef struct	s_data
+typedef struct s_data
 {
 	void		*mlx;
 	void		*win;
@@ -53,6 +58,7 @@ typedef struct	s_data
 	int			bpp;
 	int			size_line;
 	int			endian;
+	char		**map;
 	t_player	player;
 }				t_data;
 

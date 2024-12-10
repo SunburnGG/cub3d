@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/09 17:19:40 by dkittaya          #+#    #+#             */
-/*   Updated: 2024/12/09 17:42:37 by dkittaya         ###   ########.fr       */
+/*   Updated: 2024/12/10 01:38:19 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,15 @@ void	init_player(t_player *player)
 {
 	player->x = WIDTH / 2;
 	player->y = HEIGHT / 2;
+	player->angle = PI / 2;
+
 	player->key_up = false;
 	player->key_left = false;
 	player->key_down = false;
 	player->key_right = false;
+	
+	player->rota_left = false;
+	player->rota_right = false;
 }
 
 int	key_press(int keycode, t_player *player)
@@ -32,6 +37,10 @@ int	key_press(int keycode, t_player *player)
 		player->key_down = true;
 	if (keycode == D)
 		player->key_right = true;
+	if (keycode == J)
+		player->rota_left = true;
+	if (keycode == L)
+		player->rota_right = true;
 	return (0);
 }
 
@@ -45,19 +54,50 @@ int	key_release(int keycode, t_player *player)
 		player->key_down = false;
 	if (keycode == D)
 		player->key_right = false;
+	if (keycode == J)
+		player->rota_left = false;
+	if (keycode == L)
+		player->rota_right = false;
 	return (0);
 }
 
 void	move_player(t_player *player)
 {
-	const int	speed = 3;
+	const int	mv_speed = 1;
+	const float	ang_speed = 0.01;
+	float		cos_ang;
+	float		sin_ang;
 
+	cos_ang = cos(player->angle);
+	sin_ang = sin(player->angle);
+
+	if (player->rota_left)
+		player->angle -= ang_speed;
+	if (player->rota_right)
+		player->angle += ang_speed;
+	if (player->angle > 2 * PI)
+		player->angle = 0;
+	if (player->angle < 0)
+		player->angle = 2 * PI;
+		
 	if (player->key_up)
-		player->y -= speed;
+	{
+		player->x += cos_ang * mv_speed;
+		player->y += sin_ang * mv_speed;
+	}
 	if (player->key_left)
-		player->x -= speed;
+	{
+		player->x += sin_ang * mv_speed;
+		player->y -= cos_ang * mv_speed;
+	}
 	if (player->key_down)
-		player->y += speed;
+	{
+		player->x -= cos_ang * mv_speed;
+		player->y -= sin_ang * mv_speed;
+	}
 	if (player->key_right)
-		player->x += speed;
+	{
+		player->x -= sin_ang * mv_speed;
+		player->y += cos_ang * mv_speed;
+	}
 }

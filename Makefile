@@ -6,7 +6,7 @@
 #    By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/11/28 18:15:36 by dkittaya          #+#    #+#              #
-#    Updated: 2024/12/09 17:23:24 by dkittaya         ###   ########.fr        #
+#    Updated: 2024/12/10 00:36:24 by dkittaya         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,6 +15,8 @@ CC				=	cc
 FLAGS			=	-Wall -Wextra -Werror -g3
 
 MLX_FLAGS		=	-lmlx -lXext -lX11
+
+LDFLAGS		=	-lm
 
 NAME			=	cub3d
 
@@ -32,7 +34,7 @@ LIB_PATH		=	-L libft/
 
 LIBFT_INCLUDE	=	-I libft/
 
-INCLUDEPATH		=	./include/
+INCLUDE_PATH	=	./include/
 
 SRC_PARSE_PATH	=	./src/parsing/
 
@@ -53,14 +55,14 @@ OBJ_PARSE		=	$(patsubst $(SRC_PARSE_PATH)%.c, $(OBJ_DIR)%.o, $(SRC_PARSE))
 OBJ_EXEC		=	$(patsubst $(SRC_EXEC_PATH)%.c, $(OBJ_DIR)%.o, $(SRC_EXEC))
 
 $(NAME): $(OBJ_PARSE) $(OBJ_EXEC) $(LIB) $(MLX)
-	@$(CC) $(FLAGS) $(OBJ_PARSE) $(OBJ_EXEC) $(LIB_PATH) $(LIBFT_INCLUDE) $(LDLIBS) $(MLX_PATH) $(MLX_INCLUDE) $(MLX_FLAGS) -o $(NAME)
+	@$(CC) $(FLAGS) $(OBJ_PARSE) $(OBJ_EXEC) $(LIB_PATH) $(LIBFT_INCLUDE) $(LDLIBS) $(MLX_PATH) $(MLX_INCLUDE) $(MLX_FLAGS) -o $(NAME) $(LDFLAGS)
 	@echo "cub3d compiled."
 	
 $(OBJ_DIR)%.o: $(SRC_PARSE_PATH)%.c | $(OBJ_DIR)
-	@$(CC) $(FLAGS) -I$(INCLUDEPATH) $(LIBFT_INCLUDE) $(MLX_INCLUDE) -c $< -o $@
+	@$(CC) $(FLAGS) -I$(INCLUDE_PATH) $(LIBFT_INCLUDE) $(MLX_INCLUDE) -c $< -o $@
 
 $(OBJ_DIR)%.o: $(SRC_EXEC_PATH)%.c | $(OBJ_DIR)
-	@$(CC) $(FLAGS) -I$(INCLUDEPATH) $(LIBFT_INCLUDE) $(MLX_INCLUDE) -c $< -o $@
+	@$(CC) $(FLAGS) -I$(INCLUDE_PATH) $(LIBFT_INCLUDE) $(MLX_INCLUDE) -c $< -o $@
 
 $(OBJ_DIR):
 	@mkdir -p $(OBJ_DIR)
