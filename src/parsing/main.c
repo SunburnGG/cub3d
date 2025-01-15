@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 18:07:53 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/01/15 16:00:23 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/01/15 16:20:30 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,8 +31,11 @@ int	draw_loop(t_data *data)
 	player = &data->player;
 	move_player(data, player);
 	clear_img(data);
-	draw_ceiling(data);
-	draw_floor(data);
+	if (!DEBUG)
+	{
+		draw_ceiling(data);
+		draw_floor(data);
+	}
 	if (DEBUG)
 	{
 		draw_square(player->x, player->y, 10, 0xFF0000, data);
