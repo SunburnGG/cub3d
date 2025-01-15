@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/09 17:19:40 by dkittaya          #+#    #+#             */
-/*   Updated: 2024/12/10 01:38:19 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/01/15 15:40:50 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,11 @@
 
 void	init_player(t_player *player)
 {
-	player->x = WIDTH / 2;
-	player->y = HEIGHT / 2;
-	player->angle = PI / 2;
+	// player->x = WIDTH / 2;
+	// player->y = HEIGHT / 2;
+	player->x = 960 / 2;
+	player->y = 640 / 2;
+	player->angle = 3 * PI / 2;
 
 	player->key_up = false;
 	player->key_left = false;
@@ -61,7 +63,7 @@ int	key_release(int keycode, t_player *player)
 	return (0);
 }
 
-void	move_player(t_player *player)
+void	move_player(t_data *data, t_player *player)
 {
 	const int	mv_speed = 1;
 	const float	ang_speed = 0.01;
@@ -79,24 +81,32 @@ void	move_player(t_player *player)
 		player->angle = 0;
 	if (player->angle < 0)
 		player->angle = 2 * PI;
-		
+	
 	if (player->key_up)
 	{
+		if (touch(player->x + (cos_ang * mv_speed), player->y + (sin_ang * mv_speed), data))
+			return ;
 		player->x += cos_ang * mv_speed;
 		player->y += sin_ang * mv_speed;
 	}
 	if (player->key_left)
 	{
+		if (touch(player->x + (cos_ang * mv_speed), player->y - (sin_ang * mv_speed), data))
+			return ;
 		player->x += sin_ang * mv_speed;
 		player->y -= cos_ang * mv_speed;
 	}
 	if (player->key_down)
 	{
+		if (touch(player->x - (cos_ang * mv_speed), player->y - (sin_ang * mv_speed), data))
+			return ;
 		player->x -= cos_ang * mv_speed;
 		player->y -= sin_ang * mv_speed;
 	}
 	if (player->key_right)
 	{
+		if (touch(player->x - (cos_ang * mv_speed), player->y + (sin_ang * mv_speed), data))
+			return ;
 		player->x -= sin_ang * mv_speed;
 		player->y += cos_ang * mv_speed;
 	}

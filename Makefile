@@ -6,7 +6,7 @@
 #    By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/11/28 18:15:36 by dkittaya          #+#    #+#              #
-#    Updated: 2024/12/10 00:36:24 by dkittaya         ###   ########.fr        #
+#    Updated: 2025/01/13 15:35:04 by dkittaya         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,7 +16,7 @@ FLAGS			=	-Wall -Wextra -Werror -g3
 
 MLX_FLAGS		=	-lmlx -lXext -lX11
 
-LDFLAGS		=	-lm
+LDFLAGS			=	-lm
 
 NAME			=	cub3d
 
@@ -42,7 +42,9 @@ SRC_EXEC_PATH	=	./src/exec/
 
 OBJ_DIR			=	./obj/
 
-PARSE_FILE		=	main.c
+PARSE_FILE		=	main.c		\
+					drawing.c	\
+					map.c
 	
 EXEC_FILE		=	player.c
 

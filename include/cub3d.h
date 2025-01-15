@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/28 18:36:22 by dkittaya          #+#    #+#             */
-/*   Updated: 2024/12/10 01:43:11 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/01/15 15:59:25 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,11 @@
 
 # define WIDTH 1280
 # define HEIGHT 720
+# define COLS 15
+# define ROWS 10
+
+# define FOV 60
+# define BLOCK 64
 
 # define W 119
 # define A 97
@@ -35,6 +40,13 @@
 # include <stdlib.h>
 # include <stdbool.h>
 # include <math.h>
+
+typedef struct s_img
+{
+	void	*img;
+	int		width;
+	int		height;
+}				t_img;
 
 typedef struct s_player
 {
@@ -59,12 +71,28 @@ typedef struct s_data
 	int			size_line;
 	int			endian;
 	char		**map;
+	t_img		background;
 	t_player	player;
 }				t_data;
 
 void	init_player(t_player *player);
 int		key_press(int keycode, t_player *player);
 int		key_release(int keycode, t_player *player);
-void	move_player(t_player *player);
+void	move_player(t_data *data, t_player *player);
+
+// DRAWING
+void	put_pixel(int x, int y, int color, t_data *data);
+void	draw_square(int x, int y, int size, int color, t_data *data);
+void	draw_map(t_data *data);
+void	clear_img(t_data *data);
+void	ft_draw_line(t_data *data, int x1, int y1, int x2, int y2, int color);
+void	draw_rays(t_data *data, float angle, float *ray_x, float *ray_y);
+void	draw_pov(t_data *data, float angle, float x_ray, float y_ray, int i);
+int		touch(float x, float y, t_data *data);
+void	draw_ceiling(t_data *data);
+void	draw_floor(t_data *data);
+
+// MAP
+char	**get_map(void);
 
 #endif

@@ -5,31 +5,12 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/11/28 18:20:22 by dkittaya          #+#    #+#             */
-/*   Updated: 2024/12/10 01:43:17 by dkittaya         ###   ########.fr       */
+/*   Created: 2024/12/16 18:07:53 by dkittaya          #+#    #+#             */
+/*   Updated: 2025/01/15 16:00:23 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
-
-char	**get_map(void)
-{
-	char	**map;
-
-	map = malloc(sizeof(char *) * 11);
-	map[0] = "111111111111111";
-	map[1] = "100000000000001";
-	map[2] = "100000000000001";
-	map[3] = "100000100000001";
-	map[4] = "100000000000001";
-	map[5] = "100000010000001";
-	map[6] = "100001000000001";
-	map[7] = "100000000000001";
-	map[8] = "100000000000001";
-	map[9] = "111111111111111";
-	map[10] = NULL;
-	return (map);
-}
 
 void	init_data(t_data *data)
 {
@@ -43,158 +24,36 @@ void	init_data(t_data *data)
 	mlx_put_image_to_window(data->mlx, data->win, data->img, 0, 0);
 }
 
-void	put_pixel(int x, int y, int color, t_data *data)
-{
-	int		index;
-
-	if (x >= WIDTH || y >= HEIGHT || x < 0 || y < 0)
-		return ;
-	index = y * data->size_line + x * data->bpp / 8;
-	data->pixel[index] = color & 0xFF;
-	data->pixel[index + 1] = (color >> 8) & 0xFF;
-	data->pixel[index + 2] = (color >> 16) & 0xFF;
-}
-
-void	clear_img(t_data *data)
-{
-	int	i;
-	int	j;
-
-	i = 0;
-	while (i < WIDTH)
-	{
-		j = 0;
-		while (j < HEIGHT)
-		{
-			put_pixel(i, j, 0x000000, data);
-			++j;
-		}
-		++i;
-	}
-}
-
-void	draw_square(int x, int y, int size, int color, t_data *data)
-{
-	int	i;
-
-	i = -1;
-	while (++i <= size)
-		put_pixel(x + i, y, color, data);
-	i = -1;
-	while (++i <= size)
-		put_pixel(x, y + i, color, data);
-	i = -1;
-	while (++i <= size)
-		put_pixel(x + size, y + i, color, data);
-	i = -1;
-	while (++i <= size)
-		put_pixel(x + i, y + size, color, data);
-}
-
-void	draw_map(t_data *data)
-{
-	int			x;
-	int			y;
-	char		**map;
-	const int	color = 0x00FF00;
-
-	y = -1;
-	map = data->map;
-	while (map[++y])
-	{
-		x = -1;
-		while (map[y][++x])
-		{
-			if (map[y][x] == '1')
-				draw_square(x * 64, y * 64, 64, color, data);
-		}
-	}
-}
-
-bool	touch(float px, float py, t_data *data)
-{
-	int	x;
-	int	y;
-
-	x = px / 64;
-	y = py / 64;
-	if (data->map[y][x] == '1')
-		return (true);
-	return (false);
-}
-
-float	get_dist(float x1, float y1, float x2, float y2, t_data *data)
-{
-	float	delta_x;
-	float	delta_y;
-	float	angle;
-	float	dist;
-
-	delta_x = x2 - x1;
-	delta_y = y2 - y1;
-	angle = atan2(delta_y, delta_x) - data->player.angle;
-	dist = (sqrt(delta_x * delta_x + delta_y * delta_y) * cos(angle));
-    return (dist);
-}
-
-void	draw_rays(t_data *data, t_player *player, float x, int i)
-{
-	float		x_ray;
-	float		y_ray;
-	float		cos_ang;
-	float		sin_ang;
-
-	x_ray = player->x;
-	y_ray = player->y;
-	cos_ang = cos(x);
-	sin_ang = sin(x);
-	while (!touch(x_ray, y_ray, data))
-	{
-		if (DEBUG)
-			put_pixel(x_ray, y_ray, 0x0000FF, data);
-		x_ray += cos_ang;
-		y_ray += sin_ang;
-	}
-
-	float	dist;
-	float	height;
-	int		y;
-	int		end;
-
-	dist = get_dist(player->x, player->y, x_ray, y_ray, data);
-	height = (64 / dist) * (WIDTH / 2);
-	y = (HEIGHT - height) / 2;
-	end = y + height;
-	while (y < end)
-	{
-		put_pixel(i, y, 0x00FF00, data);
-		++y;
-	}
-}
-
 int	draw_loop(t_data *data)
 {
 	t_player	*player;
 
 	player = &data->player;
-	move_player(player);
+	move_player(data, player);
 	clear_img(data);
+	draw_ceiling(data);
+	draw_floor(data);
 	if (DEBUG)
 	{
 		draw_square(player->x, player->y, 10, 0xFF0000, data);
 		draw_map(data);
 	}
-
-	float	fraction = PI / 3 / WIDTH;
-	float	start_x = player->angle - PI / 6;
-	int		i = 0;
+	
+	int	i = 0;
+	float fov = FOV * PI / 180;
+	float angle = player->angle - fov / 2;
+	float	ray_x;
+	float	ray_y;
+	
+	ray_x = 0;
+	ray_y = 0;
 	while (i < WIDTH)
 	{
-		draw_rays(data, player, start_x, i);
-		start_x += fraction;
+		draw_rays(data, angle, &ray_x, &ray_y);
+		draw_pov(data, angle, ray_x, ray_y, i);
+		angle += fov / WIDTH;
 		++i;
 	}
-
 	mlx_put_image_to_window(data->mlx, data->win, data->img, 0, 0);
 	return (0);
 }
