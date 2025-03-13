@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/09 17:19:40 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/01/15 15:40:50 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/01/16 15:24:00 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,7 +91,7 @@ void	move_player(t_data *data, t_player *player)
 	}
 	if (player->key_left)
 	{
-		if (touch(player->x + (cos_ang * mv_speed), player->y - (sin_ang * mv_speed), data))
+		if (touch(player->x + (sin_ang * mv_speed), player->y - (cos_ang * mv_speed), data))
 			return ;
 		player->x += sin_ang * mv_speed;
 		player->y -= cos_ang * mv_speed;
@@ -105,7 +105,7 @@ void	move_player(t_data *data, t_player *player)
 	}
 	if (player->key_right)
 	{
-		if (touch(player->x - (cos_ang * mv_speed), player->y + (sin_ang * mv_speed), data))
+		if (touch(player->x - (sin_ang * mv_speed), player->y + (cos_ang * mv_speed), data))
 			return ;
 		player->x -= sin_ang * mv_speed;
 		player->y += cos_ang * mv_speed;

@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/28 18:36:22 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/01/15 16:20:00 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/03/12 16:57:51 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,8 +85,9 @@ void	put_pixel(int x, int y, int color, t_data *data);
 void	draw_square(int x, int y, int size, int color, t_data *data);
 void	draw_map(t_data *data);
 void	clear_img(t_data *data);
-void	ft_draw_line(t_data *data, int x1, int y1, int x2, int y2, int color);
-void	draw_rays(t_data *data, float angle, float *ray_x, float *ray_y);
+void	ft_draw_line(t_data *data, float x1, float y1, float x2, float y2, int color);
+void	draw_rays(t_data *data, float angle, float ray_x, float ray_y);
+// void	draw_rays(t_data *data, float angle, float *ray_x, float *ray_y, int *vertical);
 void	draw_pov(t_data *data, float angle, float x_ray, float y_ray, int i);
 int		touch(float x, float y, t_data *data);
 void	draw_ceiling(t_data *data);
