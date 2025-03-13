@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 18:21:53 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/03/12 18:18:17 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/03/13 13:03:27 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,23 +98,23 @@ void	draw_map(t_data *data)
     // }
 // }
 
-#include <math.h>
-
 void ft_draw_line(t_data *data, float x1, float y1, float x2, float y2, int color)
 {
     float delta_x = x2 - x1;
     float delta_y = y2 - y1;
-    float step = fmax(fabs(delta_x), fabs(delta_y)); // Utilisation de fmax pour choisir le plus grand pas
+    float step = fmax(fabs(delta_x), fabs(delta_y));
     float x_inc = delta_x / step;
     float y_inc = delta_y / step;
     float x = x1;
     float y = y1;
     
-    for (int i = 0; i <= step; i++)
-    {
-        put_pixel(roundf(x), roundf(y), color, data); // Arrondi les coordonnées pour les convertir en pixels
+	int	i = 0;
+	while (i < step)
+	{
+        put_pixel(x, y, color, data);
         x += x_inc;
         y += y_inc;
+		++i;
     }
 }
 
@@ -146,7 +146,7 @@ int	touch(float x, float y, t_data *data)
 	py = y / BLOCK;
 	if (px > ROWS || py > COLS || px < 0 || py < 0)
 		return (0);
-	printf("px %d py %d\n", px, py);
+	// printf("px %d py %d\n", px, py);
 	if (data->map[py][px] == '1')
 		return (1);
 	return (0);
@@ -178,7 +178,7 @@ void	draw_rays(t_data *data, float angle, float ray_x, float ray_y)
 	// angle en radian
 	
 	int		dof = 0;
-	float	atan = -1 / tan(angle);
+	float	atan = (-1 / tan(angle));
 
 	// int		map_x, map_y;
 		
@@ -189,10 +189,11 @@ void	draw_rays(t_data *data, float angle, float ray_x, float ray_y)
 
 	// regarde vers le bas
 
+	printf("angle %f\n", angle);
 	if (angle > PI)
 	{
 		ray_y = (((int)data->player.y >> 6) << 6) - 0.0001;
-		ray_x = (data->player.x - ray_y) * atan + data->player.x;
+		ray_x = ((data->player.x - ray_y) * atan) + data->player.x;
 		y_offset = -64;
 		x_offset = -y_offset * atan;
 	}
@@ -201,7 +202,7 @@ void	draw_rays(t_data *data, float angle, float ray_x, float ray_y)
 	if (angle < PI)
 	{
 		ray_y = (((int)data->player.y >> 6) << 6) + 64;
-		ray_x = (data->player.x - ray_y) * atan + data->player.x;
+		ray_x = ((data->player.x - ray_y) * atan) + data->player.x;
 		y_offset = 64;
 		x_offset = -y_offset * atan;
 	}
@@ -229,6 +230,7 @@ void	draw_rays(t_data *data, float angle, float ray_x, float ray_y)
 			dof += 1;
 		}
 	}
+	printf("player x %f player y %f ray x %f ray y %f\n", data->player.x, data->player.y, ray_x, ray_y);
 	ft_draw_line(data, data->player.x, data->player.y, ray_x, ray_y, 0xFFFFFF);
 	// draw_square(ray_x, ray_y, 5, 0xFFFF00, data);
 	// printf("rayx %f rayy %f\n", ray_x, ray_y);
