@@ -6,13 +6,13 @@
 #    By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/11/28 18:15:36 by dkittaya          #+#    #+#              #
-#    Updated: 2025/03/12 16:58:32 by dkittaya         ###   ########.fr        #
+#    Updated: 2025/03/17 13:55:08 by dkittaya         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 CC				=	cc
 
-FLAGS			=	-Wall -Wextra -Werror -g3
+FLAGS			=	#-Wall -Wextra -Werror -g3
 
 MLX_FLAGS		=	-lmlx -lXext -lX11
 
