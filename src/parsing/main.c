@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 18:07:53 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/03/17 18:08:22 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/03/18 13:03:15 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int	draw_loop(t_data *data)
 		draw_map(data);
 	}
 	
-	int	i = 0;
+	// int	i = 0;
 	float fov = FOV * PI / 180;
 	float angle = player->angle - fov / 2;
 	float	ray_x;
@@ -56,7 +56,7 @@ int	draw_loop(t_data *data)
 	// {
 		draw_rays(data, angle, &ray_x, &ray_y, &hit_ray);
 		// draw_pov(data, angle, ray_x, ray_y, i);
-		// angle += fov / WIDTH;
+	// 	angle += fov / WIDTH;
 	// 	++i;
 	// }
 	mlx_put_image_to_window(data->mlx, data->win, data->img, 0, 0);

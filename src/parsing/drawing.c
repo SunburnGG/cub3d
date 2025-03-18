@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 18:21:53 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/03/17 18:10:27 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/03/18 14:27:41 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,36 +98,36 @@ void ft_draw_line(t_data *data, int x1, int y1, int x2, int y2, int color)
     }
 }
 
-static void	draw_line(t_data *data, int x1, int y1, int x2, int y2, int color)
-{
-	int dx, dy, sx, sy, err, e2;
+// static void	draw_line(t_data *data, int x1, int y1, int x2, int y2, int color)
+// {
+// 	int dx, dy, sx, sy, err, e2;
 
-	dx = abs(x2 - x1);
-	dy = abs(y2 - y1);
-	sx = (x1 < x2) ? 1 : -1;
-	sy = (y1 < y2) ? 1 : -1;
-	err = dx - dy;
+// 	dx = abs(x2 - x1);
+// 	dy = abs(y2 - y1);
+// 	sx = (x1 < x2) ? 1 : -1;
+// 	sy = (y1 < y2) ? 1 : -1;
+// 	err = dx - dy;
 
-	while (1)
-	{
-		put_pixel(x1, y1, color, data); // Dessine le pixel actuel
+// 	while (1)
+// 	{
+// 		put_pixel(x1, y1, color, data); // Dessine le pixel actuel
 
-		if (x1 == x2 && y1 == y2)
-			break;
+// 		if (x1 == x2 && y1 == y2)
+// 			break;
 
-		e2 = 2 * err;
-		if (e2 > -dy)
-		{
-			err -= dy;
-			x1 += sx;
-		}
-		if (e2 < dx)
-		{
-			err += dx;
-			y1 += sy;
-		}
-	}
-}
+// 		e2 = 2 * err;
+// 		if (e2 > -dy)
+// 		{
+// 			err -= dy;
+// 			x1 += sx;
+// 		}
+// 		if (e2 < dx)
+// 		{
+// 			err += dx;
+// 			y1 += sy;
+// 		}
+// 	}
+// }
 
 
 // void ft_draw_line(t_data *data, float x1, float y1, float x2, float y2, int color)
@@ -176,8 +176,8 @@ int	touch(float x, float y, t_data *data)
 
 	px = x / BLOCK;
 	py = y / BLOCK;
-	if (px < 0 || py < 0)
-		return (0);
+	// if (py < 10 || px < 15)
+	// 	return (0);
 	if (data->map[py][px] == '1')
 		return (1);
 	return (0);
@@ -191,7 +191,7 @@ void	find_horiz_intersection(t_data *data, float angle, float *hx, float *hy)
 	float	x;
 
 	// Déterminer la direction du pas en Y
-	if (sin(angle) > 0)
+	if (angle < PI)
 		y_step = BLOCK;
 	else
 		y_step = -BLOCK;
@@ -207,7 +207,7 @@ void	find_horiz_intersection(t_data *data, float angle, float *hx, float *hy)
 	x = data->player.x + (y - data->player.y) / tan(angle);
 
 	// Avancer jusqu'à toucher un mur
-	while (!touch(x, y - (sin(angle) < 0), data))
+	while (!touch(x, y - (sin(angle)), data))
 	{
 		x += x_step;
 		y += y_step;
@@ -225,7 +225,7 @@ void	find_vert_intersection(t_data *data, float angle, float *vx, float *vy)
 	float	y;
 
 	// Déterminer la direction du pas en X
-	if (cos(angle) > 0)
+	if (angle < PI)
 		x_step = BLOCK;
 	else
 		x_step = -BLOCK;
@@ -241,7 +241,7 @@ void	find_vert_intersection(t_data *data, float angle, float *vx, float *vy)
 	y = data->player.y + (x - data->player.x) * tan(angle);
 
 	// Avancer jusqu'à toucher un mur
-	while (!touch(x - (cos(angle) < 0), y, data))
+	while (!touch(x - (cos(angle)), y, data))
 	{
 		x += x_step;
 		y += y_step;
@@ -257,12 +257,31 @@ void	draw_rays(t_data *data, float angle, float *ray_x, float *ray_y, int *hit_t
 	float dist_h;
 	float dist_v;
 
+	int	i = 0;
+	int	dof = 50;
+	float	x, y;
+	
+	x = data->player.x;
+	y = data->player.y;
+	while (i < dof)
+	{
+		if (DEBUG)
+			put_pixel(x, y, 0xFFFFFF, data);
+		x += cos(angle);
+		y += sin(angle);
+		++i;
+	}
+	// printf("angle %f\n", angle);
+	// *ray_x = x;
+	// *ray_y = y;
+	// *hit_type = 1;
 	// Trouver les intersections horizontales et verticales
 	find_horiz_intersection(data, angle, &hx, &hy);
 	find_vert_intersection(data, angle, &vx, &vy);
 
 	// Calculer les distances par rapport au joueur
 	dist_h = hypot(hx - data->player.x, hy - data->player.y);
+	dist_h = sqrt(((hx - data->player.x) * (hx - data->player.x)) + ((hy - data->player.y) * (hy - data->player.y)));
 	dist_v = hypot(vx - data->player.x, vy - data->player.y);
 
 	// Comparer les distances pour savoir quel mur est le plus proche
@@ -278,9 +297,10 @@ void	draw_rays(t_data *data, float angle, float *ray_x, float *ray_y, int *hit_t
 		*ray_y = vy;
 		*hit_type = 1;  // Vertical
 	}
-	// draw_line(data, data->player.x, data->player.y, (int)ray_x, (int)ray_y, 0xFFFFFF);
-	// draw_line(data, 50, 50, 200, 200, 0xFFFFFF);
-	draw_square(floor(*ray_x), floor(*ray_y), 4, 0xFFFFFF, data);
+	// // printf("rayx %f rayy %f\n", *ray_x, *ray_y);
+	// // draw_line(data, data->player.x, data->player.y, (int)ray_x, (int)ray_y, 0xFFFFFF);
+	// // draw_line(data, 50, 50, 200, 200, 0xFFFFFF);
+	// draw_square(floor(*ray_x), floor(*ray_y), 4, 0xFFFFFF, data);
 
 }
 
