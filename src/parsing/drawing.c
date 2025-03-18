@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 18:21:53 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/03/18 14:27:41 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/03/18 15:24:30 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -191,23 +191,28 @@ void	find_horiz_intersection(t_data *data, float angle, float *hx, float *hy)
 	float	x;
 
 	// Déterminer la direction du pas en Y
-	if (angle < PI)
-		y_step = BLOCK;
-	else
+	y_step = BLOCK;
+	if (angle > 0 && angle < PI)
 		y_step = -BLOCK;
 
 	// Calculer le pas en X en fonction du Y
 	x_step = y_step / tan(angle);
 
+	if (angle > (3 * PI) / 2 && angle < PI && x_step > 0)
+		x_step *= -1;
+	
+	if (angle < (3 * PI) / 2 && angle > PI && x_step < 0)
+		x_step *= -1;		
+	
 	// Trouver la première intersection horizontale
 	y = floor(data->player.y / BLOCK) * BLOCK;
-	if (sin(angle) > 0)
+	if (angle > 0 && angle < PI)
 		y += BLOCK;
 
 	x = data->player.x + (y - data->player.y) / tan(angle);
 
 	// Avancer jusqu'à toucher un mur
-	while (!touch(x, y - (sin(angle)), data))
+	while (!touch(x, y, data))
 	{
 		x += x_step;
 		y += y_step;
@@ -277,30 +282,33 @@ void	draw_rays(t_data *data, float angle, float *ray_x, float *ray_y, int *hit_t
 	// *hit_type = 1;
 	// Trouver les intersections horizontales et verticales
 	find_horiz_intersection(data, angle, &hx, &hy);
-	find_vert_intersection(data, angle, &vx, &vy);
+	// find_vert_intersection(data, angle, &vx, &vy);
+
+	*ray_x = hx;
+	*ray_y = hy;
 
 	// Calculer les distances par rapport au joueur
-	dist_h = hypot(hx - data->player.x, hy - data->player.y);
-	dist_h = sqrt(((hx - data->player.x) * (hx - data->player.x)) + ((hy - data->player.y) * (hy - data->player.y)));
-	dist_v = hypot(vx - data->player.x, vy - data->player.y);
+	// dist_h = hypot(hx - data->player.x, hy - data->player.y);
+	// dist_h = sqrt(((hx - data->player.x) * (hx - data->player.x)) + ((hy - data->player.y) * (hy - data->player.y)));
+	// dist_v = hypot(vx - data->player.x, vy - data->player.y);
 
 	// Comparer les distances pour savoir quel mur est le plus proche
-	if (dist_h < dist_v)
-	{
-		*ray_x = hx;
-		*ray_y = hy;
-		*hit_type = 0;  // Horizontal
-	}
-	else
-	{
-		*ray_x = vx;
-		*ray_y = vy;
-		*hit_type = 1;  // Vertical
-	}
+	// if (dist_h < dist_v)
+	// {
+	// 	*ray_x = hx;
+	// 	*ray_y = hy;
+	// 	*hit_type = 0;  // Horizontal
+	// }
+	// else
+	// {
+	// 	*ray_x = vx;
+	// 	*ray_y = vy;
+	// 	*hit_type = 1;  // Vertical
+	// }
 	// // printf("rayx %f rayy %f\n", *ray_x, *ray_y);
 	// // draw_line(data, data->player.x, data->player.y, (int)ray_x, (int)ray_y, 0xFFFFFF);
 	// // draw_line(data, 50, 50, 200, 200, 0xFFFFFF);
-	// draw_square(floor(*ray_x), floor(*ray_y), 4, 0xFFFFFF, data);
+	draw_square(floor(*ray_x), floor(*ray_y), 4, 0xFFFFFF, data);
 
 }
 
