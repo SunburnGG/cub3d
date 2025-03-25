@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/28 18:36:22 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/03/18 13:02:20 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/03/25 17:36:59 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,9 @@
 # define L 108
 # define LEFT 65361
 # define RIGHT 65363
+
+# define HORIZONTAL 0
+# define VERTICAL 1
 
 # define PI 3.14159265359
 

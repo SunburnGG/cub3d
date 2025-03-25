@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/09 17:19:40 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/01/16 15:24:00 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/03/25 15:16:38 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,7 @@ void	move_player(t_data *data, t_player *player)
 		player->angle -= ang_speed;
 	if (player->rota_right)
 		player->angle += ang_speed;
-	if (player->angle > 2 * PI)
+	if (player->angle >= 2 * PI)
 		player->angle = 0;
 	if (player->angle < 0)
 		player->angle = 2 * PI;
