@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/09 17:19:40 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/03/25 15:16:38 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/03/31 17:00:38 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ void	init_player(t_player *player)
 	// player->y = HEIGHT / 2;
 	player->x = 960 / 2;
 	player->y = 640 / 2;
-	player->angle = 3 * PI / 2;
+	player->angle = 0;
 
 	player->key_up = false;
 	player->key_left = false;
@@ -78,9 +78,9 @@ void	move_player(t_data *data, t_player *player)
 	if (player->rota_right)
 		player->angle += ang_speed;
 	if (player->angle >= 2 * PI)
-		player->angle = 0;
+		player->angle -= 2 * PI;
 	if (player->angle < 0)
-		player->angle = 2 * PI;
+		player->angle += 2 * PI;
 	
 	if (player->key_up)
 	{

@@ -6,21 +6,21 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/28 18:36:22 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/03/25 17:36:59 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/03/31 17:11:36 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_H
 # define CUB3D_H
 
-# define DEBUG 1
+# define DEBUG 0
 
 # define WIDTH 1280
 # define HEIGHT 720
 # define COLS 15
 # define ROWS 10
 
-# define FOV 60
+# define FOV 70
 # define BLOCK 64
 
 # define W 119

@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 18:21:53 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/03/25 17:56:01 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/03/31 17:17:34 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -123,7 +123,7 @@ int	touch(float x, float y, t_data *data)
 
 	px = x / BLOCK;
 	py = y / BLOCK;
-	if (px < 0 || py < 0 || px >= COLS || py >= ROWS)
+	if (px < 0 || py < 0 || px >= COLS - 1 || py >= ROWS - 1)
 		return (1);
 	if (data->map[py][px] == '1')
 		return (1);
@@ -132,42 +132,45 @@ int	touch(float x, float y, t_data *data)
 
 void	find_horiz_intersection(t_data *data, float angle, float *hx, float *hy)
 {
-	float	y_step;
-	float	x_step;
-	float	y;
 	float	x;
-
-	y = floor(data->player.y / BLOCK) * BLOCK;
-	if (angle > 0 && angle < PI)
-		y -= BLOCK;
-
-	x = data->player.x + (y - data->player.y) / tan(angle);
-
-	y_step = BLOCK;
-	if ((angle > PI && angle < 2 * PI))
-		y_step *= -1;
+	float	y;
+	float	x_step;
+	float	y_step;
+	int		i = 0;
+	int		dof = 10;
 	
-	x_step = y_step / tan(angle);
-	if ((angle > PI / 2 && angle < 3 * PI / 2) && x_step > 0)
-		x_step *= -1;
-	if (!(angle > PI / 2 && angle < 3 * PI / 2) && x_step < 0)
-		x_step *= -1;
-	
-	if (!(angle > 0 && angle < PI))
+	const float	aTan = -1 / (sin(angle) / cos(angle));
+
+	if (sin(angle) < 0)
 	{
-		while (!touch(x, y - 1, data))
-		{
-			x += x_step;
-			y += y_step;
-		}
+		y = (((int)data->player.y >> 6) << 6) - 0.0001;
+		x = (data->player.y - y) * aTan + data->player.x;
+		y_step = -BLOCK;
+		x_step = -y_step * aTan;
 	}
-	else
+
+	if (sin(angle) > 0)
 	{
-		while (!touch(x, y, data))
-		{
-			x += x_step;
-			y += y_step;
-		}
+		y = (((int)data->player.y >> 6) << 6) + BLOCK + 0.0001;
+		x = (data->player.y - y) * aTan + data->player.x;
+		y_step = BLOCK;
+		x_step = -y_step * aTan;
+	}
+
+	if (angle == 0 || angle == PI) // looking up / down
+	{
+		x = data->player.x;
+		y = data->player.y;
+		x_step = 0;
+		y_step = 0;
+	}
+	while (i < dof)
+	{
+		if (touch(x, y, data))
+			break ;
+		x += x_step;
+		y += y_step;
+		++i;
 	}
 	*hx = x;
 	*hy = y;
@@ -175,45 +178,44 @@ void	find_horiz_intersection(t_data *data, float angle, float *hx, float *hy)
 
 void	find_vert_intersection(t_data *data, float angle, float *vx, float *vy)
 {
-	float	x_step;
-	float	y_step;
 	float	x;
 	float	y;
-
-	x = floor(data->player.x / BLOCK) * BLOCK;
-	if ((angle > 0 && angle < PI / 2) || (angle > (3 * PI) / 2 && angle < 2 * PI))
-		x += BLOCK;
+	float	x_step;
+	float	y_step;
+	int		i = 0;
+	int		dof = 10;
 	
-	y = data->player.y + (x - data->player.x) * tan(angle);
-	
-	x_step = BLOCK;
-	if (angle > PI / 2 && angle < 3 * PI / 2) // left
-		x_step *= -1;
-	
-	y_step = x_step * tan(angle);
+	const float	nTan = -(sin(angle) / cos(angle));
 
-	if ((angle > PI && angle < 2 * PI) && y_step > 0) // up
-		y_step *= -1;
-	if ((angle > 0 && angle < PI) && y_step < 0) // down
-		y_step *= -1;
-
-	if (angle > PI / 2 && angle <= 3 * PI / 2)
+	if (angle > PI / 2 && angle < 3 * PI / 2) // looking left
 	{
-		while (!touch(x - 1, y, data))
-		{
-			x += x_step;
-			y += y_step;
-		}
+		x = (((int)data->player.x >> 6) << 6) - 0.0001;
+		y = (data->player.x - x) * nTan + data->player.y;
+		x_step = -BLOCK;
+		y_step = -x_step * nTan;
 	}
-	else
+
+	if (angle > 3 * PI / 2 || angle < PI / 2) // looking right
 	{
-		while (!touch(x, y, data))
-		{
-			x += x_step;
-			y += y_step;
-		}
+		x = (((int)data->player.x >> 6) << 6) + BLOCK + 0.0001;
+		y = (data->player.x - x) * nTan + data->player.y;
+		x_step = BLOCK;
+		y_step = -x_step * nTan;
 	}
-		
+
+	if (angle == 0 || angle == PI)
+	{
+		x = data->player.x;
+		y = data->player.y;
+	}
+	while (i < dof)
+	{
+		if (touch(x, y, data))
+			break ;
+		x += x_step;
+		y += y_step;
+		++i;
+	}
 	*vx = x;
 	*vy = y;
 }
@@ -225,12 +227,12 @@ void	draw_rays(t_data *data, float angle, float *ray_x, float *ray_y, int *hit)
 	float dist_v;
 
 	int	i = 0;
-	int	dof = 100;
+	int	dof = 300;
 	float	x, y;
 	
 	x = data->player.x;
 	y = data->player.y;
-	while (i < dof)
+	while (!touch(x, y, data))
 	{
 		if (DEBUG)
 			put_pixel(x, y, 0xFFFFFF, data);	
@@ -241,13 +243,6 @@ void	draw_rays(t_data *data, float angle, float *ray_x, float *ray_y, int *hit)
 	find_horiz_intersection(data, angle, &hx, &hy);
 	find_vert_intersection(data, angle, &vx, &vy);
 
-	// draw_square((int)round(hx), (int)round(hy), 4, 0xFFFFFF, data);
-	// draw_square((int)round(vx), (int)round(vy), 4, 0xFF00FF, data);
-	
-	// *ray_x = hx;
-	// *ray_y = hy;
-	// draw_square((int)round(*ray_x), (int)round(*ray_y), 4, 0xFF00FF, data);
-	
 	dist_h = hypot(hx - data->player.x, hy - data->player.y);
 	dist_v = hypot(vx - data->player.x, vy - data->player.y);
 

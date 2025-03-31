@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 18:07:53 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/03/25 15:21:29 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/03/31 16:37:18 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,6 +59,7 @@ int	draw_loop(t_data *data)
 		draw_rays(data, angle, &ray_x, &ray_y, &hit_ray);
 		draw_pov(data, angle, ray_x, ray_y, i);
 		angle += fov / WIDTH;
+
 		++i;
 	}
 	mlx_put_image_to_window(data->mlx, data->win, data->img, 0, 0);
