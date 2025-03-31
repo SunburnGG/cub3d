@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 18:21:53 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/03/31 17:17:34 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/03/31 17:35:23 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -141,7 +141,7 @@ void	find_horiz_intersection(t_data *data, float angle, float *hx, float *hy)
 	
 	const float	aTan = -1 / (sin(angle) / cos(angle));
 
-	if (sin(angle) < 0)
+	if (sin(angle) < 0) // looking up
 	{
 		y = (((int)data->player.y >> 6) << 6) - 0.0001;
 		x = (data->player.y - y) * aTan + data->player.x;
@@ -149,7 +149,7 @@ void	find_horiz_intersection(t_data *data, float angle, float *hx, float *hy)
 		x_step = -y_step * aTan;
 	}
 
-	if (sin(angle) > 0)
+	if (sin(angle) > 0) // looking down
 	{
 		y = (((int)data->player.y >> 6) << 6) + BLOCK + 0.0001;
 		x = (data->player.y - y) * aTan + data->player.x;
@@ -157,12 +157,10 @@ void	find_horiz_intersection(t_data *data, float angle, float *hx, float *hy)
 		x_step = -y_step * aTan;
 	}
 
-	if (angle == 0 || angle == PI) // looking up / down
+	if (angle == 0 || angle == PI) // looking left / right
 	{
 		x = data->player.x;
 		y = data->player.y;
-		x_step = 0;
-		y_step = 0;
 	}
 	while (i < dof)
 	{
@@ -187,7 +185,7 @@ void	find_vert_intersection(t_data *data, float angle, float *vx, float *vy)
 	
 	const float	nTan = -(sin(angle) / cos(angle));
 
-	if (angle > PI / 2 && angle < 3 * PI / 2) // looking left
+	if (cos(angle) < 0) // looking left
 	{
 		x = (((int)data->player.x >> 6) << 6) - 0.0001;
 		y = (data->player.x - x) * nTan + data->player.y;
@@ -195,7 +193,7 @@ void	find_vert_intersection(t_data *data, float angle, float *vx, float *vy)
 		y_step = -x_step * nTan;
 	}
 
-	if (angle > 3 * PI / 2 || angle < PI / 2) // looking right
+	if (cos(angle) > 0) // looking right
 	{
 		x = (((int)data->player.x >> 6) << 6) + BLOCK + 0.0001;
 		y = (data->player.x - x) * nTan + data->player.y;
@@ -232,14 +230,14 @@ void	draw_rays(t_data *data, float angle, float *ray_x, float *ray_y, int *hit)
 	
 	x = data->player.x;
 	y = data->player.y;
-	while (!touch(x, y, data))
-	{
-		if (DEBUG)
-			put_pixel(x, y, 0xFFFFFF, data);	
-		x += cos(angle);
-		y += sin(angle);
-		++i;
-	}
+	// while (!touch(x, y, data))
+	// {
+	// 	if (DEBUG)
+	// 		put_pixel(x, y, 0xFFFFFF, data);	
+	// 	x += cos(angle);
+	// 	y += sin(angle);
+	// 	++i;
+	// }
 	find_horiz_intersection(data, angle, &hx, &hy);
 	find_vert_intersection(data, angle, &vx, &vy);
 
