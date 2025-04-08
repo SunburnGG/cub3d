@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 18:07:53 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/03/31 16:37:18 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/04/07 23:17:06 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,14 @@ void	init_data(t_data *data)
 	data->map = get_map();
 	data->mlx = mlx_init();
 	data->win = mlx_new_window(data->mlx, WIDTH, HEIGHT, "cub3d");
-	data->img = mlx_new_image(data->mlx, WIDTH, HEIGHT);
-	data->pixel = mlx_get_data_addr(data->img,
-			&data->bpp, &data->size_line, &data->endian);
-	mlx_put_image_to_window(data->mlx, data->win, data->img, 0, 0);
+	data->render.img = mlx_new_image(data->mlx, WIDTH, HEIGHT);
+	data->render.data = mlx_get_data_addr(data->render.img,
+			&data->render.bpp, &data->render.size_line, &data->render.endian);
+
+	char		*path = "./texture/x64.xpm";
+
+	data->wall.img = mlx_xpm_file_to_image(data->mlx, path, &data->wall.width, &data->wall.height);
+	data->wall.data = mlx_get_data_addr(data->wall.img, &data->wall.bpp, &data->wall.size_line, &data->wall.endian);
 }
 
 int	draw_loop(t_data *data)
@@ -43,26 +47,24 @@ int	draw_loop(t_data *data)
 	}
 	
 	int	i = 0;
-	float fov = FOV * PI / 180;
-	float angle = player->angle - fov / 2;
+	double 	fov = FOV * PI / 180;
+	double 	angle = player->angle - (fov / 2);
 	float	ray_x;
 	float	ray_y;
 	
-	int		hit_ray;
+	int		hit;
 	
 	ray_x = 0;
 	ray_y = 0;
-
 	while (i < WIDTH)
 	{
-		printf("angle %f\n", player->angle);
-		draw_rays(data, angle, &ray_x, &ray_y, &hit_ray);
-		draw_pov(data, angle, ray_x, ray_y, i);
+		// printf("angle %f\n", player->angle);
+		draw_rays(data, angle, &ray_x, &ray_y, &hit);
+		draw_pov(data, angle, ray_x, ray_y, i, hit);
 		angle += fov / WIDTH;
-
 		++i;
 	}
-	mlx_put_image_to_window(data->mlx, data->win, data->img, 0, 0);
+	mlx_put_image_to_window(data->mlx, data->win, data->render.img, 0, 0);
 	return (0);
 }
 

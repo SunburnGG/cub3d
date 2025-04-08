@@ -6,21 +6,21 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/28 18:36:22 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/03/31 17:27:52 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/04/07 18:04:43 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_H
 # define CUB3D_H
 
-# define DEBUG 1
+# define DEBUG 0
 
 # define WIDTH 1280
 # define HEIGHT 720
 # define COLS 15
 # define ROWS 10
 
-# define FOV 70
+# define FOV 66
 # define BLOCK 64
 
 # define W 119
@@ -29,6 +29,7 @@
 # define D 100
 # define J 106
 # define L 108
+# define ESC 65307
 # define LEFT 65361
 # define RIGHT 65363
 
@@ -43,10 +44,15 @@
 # include <stdlib.h>
 # include <stdbool.h>
 # include <math.h>
+# include <stdint.h>
 
 typedef struct s_img
 {
 	void	*img;
+	char	*data;
+	int		bpp;
+	int		size_line;
+	int		endian;	
 	int		width;
 	int		height;
 }				t_img;
@@ -68,13 +74,10 @@ typedef struct s_data
 {
 	void		*mlx;
 	void		*win;
-	void		*img;
-	char		*pixel;
-	int			bpp;
-	int			size_line;
-	int			endian;
 	char		**map;
-	t_img		background;
+	float		fov;
+	t_img		render;
+	t_img		wall;
 	t_player	player;
 }				t_data;
 
@@ -84,14 +87,13 @@ int		key_release(int keycode, t_player *player);
 void	move_player(t_data *data, t_player *player);
 
 // DRAWING
-void	put_pixel(int x, int y, int color, t_data *data);
+void	put_pixel(int x, int y, int color, t_img *img);
 void	draw_square(int x, int y, int size, int color, t_data *data);
 void	draw_map(t_data *data);
 void	clear_img(t_data *data);
 void	ft_draw_line(t_data *data, int x1, int y1, int x2, int y2, int color);
-void	draw_rays(t_data *data, float angle, float *ray_x, float *ray_y, int *hit_type);
-// void	draw_rays(t_data *data, float angle, float *ray_x, float *ray_y, int *vertical);
-void	draw_pov(t_data *data, float angle, float x_ray, float y_ray, int i);
+void	draw_rays(t_data *data, double angle, float *ray_x, float *ray_y, int *hit_type);
+void	draw_pov(t_data *data, double angle, float x_ray, float y_ray, int i, int hit);
 int		touch(float x, float y, t_data *data);
 void	draw_ceiling(t_data *data);
 void	draw_floor(t_data *data);

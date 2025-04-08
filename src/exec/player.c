@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/09 17:19:40 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/03/31 17:00:38 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/04/07 13:01:10 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,8 @@ int	key_press(int keycode, t_player *player)
 		player->rota_left = true;
 	if (keycode == L)
 		player->rota_right = true;
+	if (keycode == ESC)
+		exit(0);
 	return (0);
 }
 
@@ -65,8 +67,8 @@ int	key_release(int keycode, t_player *player)
 
 void	move_player(t_data *data, t_player *player)
 {
-	const int	mv_speed = 1;
-	const float	ang_speed = 0.01;
+	const int	mv_speed = 3;
+	const float	ang_speed = 0.02;
 	float		cos_ang;
 	float		sin_ang;
 
