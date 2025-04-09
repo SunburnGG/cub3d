@@ -6,7 +6,7 @@
 #    By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/11/28 18:15:36 by dkittaya          #+#    #+#              #
-#    Updated: 2025/04/07 12:31:51 by dkittaya         ###   ########.fr        #
+#    Updated: 2025/04/09 17:10:55 by dkittaya         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -42,11 +42,20 @@ SRC_EXEC_PATH	=	./src/exec/
 
 OBJ_DIR			=	./obj/
 
-PARSE_FILE		=	main.c		\
-					drawing.c	\
-					map.c
+PARSE_FILE		=	
 	
-EXEC_FILE		=	player.c
+EXEC_FILE		=	main.c			\
+					drawing.c		\
+					map.c			\
+					texture.c		\
+					raycasting.c	\
+					raycasting2.c	\
+					draw_utils.c	\
+					drawing2.c		\
+					debug.c			\
+					init.c			\
+					player.c		\
+					keys.c
 
 SRC_PARSE		=	$(addprefix $(SRC_PARSE_PATH), $(PARSE_FILE))
 

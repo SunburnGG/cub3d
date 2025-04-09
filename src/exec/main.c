@@ -1,34 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   textures.c                                         :+:      :+:    :+:   */
+/*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/04/01 18:02:23 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/04/01 18:05:37 by dkittaya         ###   ########.fr       */
+/*   Created: 2024/12/16 18:07:53 by dkittaya          #+#    #+#             */
+/*   Updated: 2025/04/09 16:46:35 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-int	display_background(t_data *data)
+int	main(void)
 {
-	int		i;
-	int		j;
-	char	*path = "../Textures/grass.xpm";
+	t_data	data;
 
-	i = 1;
-	data->wall.img = mlx_xpm_file_to_image(data->mlx, path, &data->wall.width, &data->wall.height);
-	while (i < ft_strlen(data->map[0]) - 1)
-	{
-		j = 1;
-		while (j < map_height(data->map) - 1)
-		{
-			mlx_put_image_to_window(data->mlx, data->win, data->wall.img, PIXELS * i, PIXELS * j);
-			j++;
-		}
-		i++;
-	}
+	init_data(&data);
+	mlx_hook(data.win, 2, 1L << 0, key_press, &data.player);
+	mlx_hook(data.win, 3, 1L << 1, key_release, &data.player);
+	mlx_loop_hook(data.mlx, draw_loop, &data);
+	mlx_loop(data.mlx);
 	return (0);
 }

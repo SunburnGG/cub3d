@@ -14,3 +14,8 @@ On prends alors les distances :
 	Joueur - Dernier point d'intersec verticale
 Puis, nous les comparerons et garderons la plus petit distance.
 Grace a cette distance, nous pourrons dessiner la colonne de pixels liee a cet obstacle.
+
+sin(angle) < 0 : looking up
+sin(angle) > 0 : looking down
+cos(angle) < 0 : looking left
+cos(angle) > 0 : looking right
