@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/28 18:36:22 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/04/09 17:05:21 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/04/09 17:15:34 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -149,11 +149,11 @@ void		move_player(t_data *data, t_player *player);
 // RAYCAST
 void		init_ray(t_ray *ray);
 void		raycaster(t_data *data, t_player *player);
-void		find_hor_inter(t_data *data, double angle, double *hx, double *hy);
-void		find_ver_inter(t_data *data, double angle, double *vx, double *vy);
+void		find_hor_inter(t_data *data, double angle);
+void		find_ver_inter(t_data *data, double angle);
 int			touch(double x, double y, t_data *data);
 void		draw_rays(t_data *data, double angle);
-void		draw_pov(t_data *data, double angle, int n_ray, int hit);
+void		draw_pov(t_data *data, double angle, int n_ray);
 
 // TEXTURE
 void		init_texture(t_data *data);

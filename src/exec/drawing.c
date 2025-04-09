@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 18:21:53 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/04/09 16:32:22 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/04/09 17:13:31 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ static void	get_height(t_data *data)
 	draw->end = draw->start + draw->line_height;
 }
 
-void	draw_pov(t_data *data, double angle, int n_ray, int hit)
+void	draw_pov(t_data *data, double angle, int n_ray)
 {
 	uint32_t	color;
 	t_draw		*draw;

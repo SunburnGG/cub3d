@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/09 17:19:40 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/04/08 19:11:35 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/04/09 17:16:09 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,11 +97,6 @@ static void	move_left_right(t_data *data, t_player *player)
 
 void	move_player(t_data *data, t_player *player)
 {
-	float		cos_ang;
-	float		sin_ang;
-
-	cos_ang = cos(player->angle);
-	sin_ang = sin(player->angle);
 	rota_player(player);
 	move_up_down(data, player);
 	move_left_right(data, player);

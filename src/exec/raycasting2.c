@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 16:51:07 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/04/09 17:10:21 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/04/09 17:15:08 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ static void	find_hor_util(t_data *data, double angle)
 	data->ray.hy = hor->y;
 }
 
-void	find_hor_inter(t_data *data, double angle, double *hx, double *hy)
+void	find_hor_inter(t_data *data, double angle)
 {
 	t_hor	*hor;
 	double	atan;
@@ -88,7 +88,7 @@ static void	find_ver_util(t_data *data, double angle)
 	data->ray.vy = ver->y;
 }
 
-void	find_ver_inter(t_data *data, double angle, double *vx, double *vy)
+void	find_ver_inter(t_data *data, double angle)
 {
 	t_ver	*ver;
 	double	ntan;
