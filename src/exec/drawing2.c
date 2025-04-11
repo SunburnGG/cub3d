@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 16:32:03 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/04/09 16:46:17 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/04/11 20:49:01 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,13 +54,13 @@ int	draw_loop(t_data *data)
 
 	player = &data->player;
 	move_player(data, player);
-	clear_img(data);
 	if (!DEBUG)
 	{
 		draw_ceiling(data);
 		draw_floor(data);
 	}
-	draw_debug(data);
+	else
+		draw_debug(data);
 	raycaster(data, player);
 	mlx_put_image_to_window(data->mlx, data->win, data->render.img, 0, 0);
 	return (0);

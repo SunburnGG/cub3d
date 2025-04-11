@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/28 18:36:22 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/04/09 17:15:34 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/04/11 20:50:52 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -128,7 +128,6 @@ typedef struct s_data
 	t_hor		hor;
 	t_ver		ver;
 	t_img		render;
-	t_img		wall;
 	t_img		north;
 	t_img		south;
 	t_img		east;
@@ -142,7 +141,7 @@ void		init_data(t_data *data);
 
 // PLAYER
 void		init_player(t_player *player);
-int			key_press(int keycode, t_player *player);
+int			key_press(int keycode, t_data *data);
 int			key_release(int keycode, t_player *player);
 void		move_player(t_data *data, t_player *player);
 
@@ -168,6 +167,13 @@ int			draw_loop(t_data *data);
 
 // MAP
 char		**get_map(void);
+void		free_map(char **map);
+
+// CLEANING
+void		clean(t_data *data);
+
+// ERROR
+void		ft_error(char *str);
 
 // DEBUG
 void		draw_debug(t_data *data);

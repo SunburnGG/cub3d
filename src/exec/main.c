@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 18:07:53 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/04/09 16:46:35 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/04/11 20:46:01 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ int	main(void)
 	t_data	data;
 
 	init_data(&data);
-	mlx_hook(data.win, 2, 1L << 0, key_press, &data.player);
+	mlx_hook(data.win, 2, 1L << 0, key_press, &data);
 	mlx_hook(data.win, 3, 1L << 1, key_release, &data.player);
 	mlx_loop_hook(data.mlx, draw_loop, &data);
 	mlx_loop(data.mlx);

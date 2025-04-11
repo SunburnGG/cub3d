@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 16:41:49 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/04/09 16:42:10 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/04/11 20:54:10 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,13 +25,15 @@ void	init_ray(t_ray *ray)
 
 void	init_data(t_data *data)
 {
+	init_player(&data->player);
+	init_ray(&data->ray);
 	data->map = get_map();
 	data->mlx = mlx_init();
+	if (data->mlx == NULL)
+		ft_error("cub3d: Error: mlx init failed\n");
 	data->win = mlx_new_window(data->mlx, WIDTH, HEIGHT, "cub3d");
 	data->render.img = mlx_new_image(data->mlx, WIDTH, HEIGHT);
 	data->render.data = mlx_get_data_addr(data->render.img,
 			&data->render.bpp, &data->render.size_line, &data->render.endian);
-	init_player(&data->player);
 	init_texture(data);
-	init_ray(&data->ray);
 }

@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 16:33:51 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/04/09 16:44:59 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/04/11 20:50:05 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,9 +54,7 @@ void	draw_square10(t_data *data, int x, int y, int color)
 
 void	draw_debug(t_data *data)
 {
-	if (DEBUG)
-	{
-		draw_square10(data, data->player.x, data->player.y, 0xFF0000);
-		draw_map(data);
-	}
+	clear_img(data);
+	draw_square10(data, data->player.x, data->player.y, 0xFF0000);
+	draw_map(data);
 }

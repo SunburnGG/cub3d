@@ -6,7 +6,7 @@
 #    By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/11/28 18:15:36 by dkittaya          #+#    #+#              #
-#    Updated: 2025/04/09 17:13:09 by dkittaya         ###   ########.fr        #
+#    Updated: 2025/04/09 22:47:03 by dkittaya         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -55,7 +55,9 @@ EXEC_FILE		=	main.c			\
 					debug.c			\
 					init.c			\
 					player.c		\
-					keys.c
+					keys.c			\
+					clean.c			\
+					error.c
 
 SRC_PARSE		=	$(addprefix $(SRC_PARSE_PATH), $(PARSE_FILE))
 

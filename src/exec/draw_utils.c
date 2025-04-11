@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 16:26:32 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/04/09 16:36:19 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/04/11 20:47:59 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,24 @@ void	put_pixel(int x, int y, int color, t_img *img)
 		return ;
 	offset = (y * img->size_line) + (x * (img->bpp / 8));
 	*((unsigned int *)(offset + img->data)) = color;
+}
+
+void	clear_img(t_data *data)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	while (i < WIDTH)
+	{
+		j = 0;
+		while (j < HEIGHT)
+		{
+			put_pixel(i, j, 0x000000, &data->render);
+			++j;
+		}
+		++i;
+	}
 }
 
 void	draw_map(t_data *data)
@@ -45,24 +63,6 @@ void	draw_map(t_data *data)
 			if (map[y][x] == '1')
 				draw_square64(data, x * BLOCK, y * BLOCK, 0xFF00FF);
 		}
-	}
-}
-
-void	clear_img(t_data *data)
-{
-	int	i;
-	int	j;
-
-	i = 0;
-	while (i < WIDTH)
-	{
-		j = 0;
-		while (j < HEIGHT)
-		{
-			put_pixel(i, j, 0x000000, &data->render);
-			++j;
-		}
-		++i;
 	}
 }
 

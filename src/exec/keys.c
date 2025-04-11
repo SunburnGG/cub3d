@@ -6,14 +6,17 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/08 15:38:35 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/04/08 15:38:57 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/04/11 20:53:13 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-int	key_press(int keycode, t_player *player)
+int	key_press(int keycode, t_data *data)
 {
+	t_player	*player;
+
+	player = &data->player;
 	if (keycode == W)
 		player->key_up = true;
 	if (keycode == A)
@@ -27,7 +30,7 @@ int	key_press(int keycode, t_player *player)
 	if (keycode == L)
 		player->rota_right = true;
 	if (keycode == ESC)
-		exit(0);
+		clean(data);
 	return (0);
 }
 
