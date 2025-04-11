@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/28 18:36:22 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/04/11 20:50:52 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/04/11 21:10:14 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -173,7 +173,7 @@ void		free_map(char **map);
 void		clean(t_data *data);
 
 // ERROR
-void		ft_error(char *str);
+void		ft_error(t_data *data, char *str);
 
 // DEBUG
 void		draw_debug(t_data *data);

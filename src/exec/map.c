@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 18:24:03 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/04/10 15:28:56 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/04/11 21:12:11 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ void	free_map(char **map)
 	int	i;
 
 	i = 0;
-	while (map[i])
+	while (map[i] != NULL)
 	{
 		free(map[i]);
 		++i;

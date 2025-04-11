@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 22:43:08 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/04/11 20:46:24 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/04/11 21:09:31 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ void	clean(t_data *data)
 		mlx_destroy_window(data->mlx, data->win);
 	if (data->mlx)
 		mlx_destroy_display(data->mlx);
-	free(data->mlx);
+	if (data->mlx)
+		free(data->mlx);
 	free_map(data->map);
-	exit(0);
 }

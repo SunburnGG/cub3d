@@ -6,14 +6,15 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 22:40:17 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/04/09 22:40:52 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/04/11 21:09:54 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-void	ft_error(char *str)
+void	ft_error(t_data *data, char *str)
 {
 	ft_putstr(str);
-	exit(1);
+	clean(data);
+	exit(EXIT_FAILURE);
 }
