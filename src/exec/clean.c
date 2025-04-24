@@ -6,13 +6,13 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 22:43:08 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/04/11 21:09:31 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/04/24 23:22:32 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-void	clean(t_data *data)
+int	clean(t_data *data)
 {
 	if (data->north.img)
 		mlx_destroy_image(data->mlx, data->north.img);
@@ -31,4 +31,6 @@ void	clean(t_data *data)
 	if (data->mlx)
 		free(data->mlx);
 	free_map(data->map);
+	exit(EXIT_SUCCESS);
+	return (0);
 }

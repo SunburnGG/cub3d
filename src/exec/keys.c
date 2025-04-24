@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/08 15:38:35 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/04/11 21:09:24 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/04/24 23:23:05 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,10 +30,7 @@ int	key_press(int keycode, t_data *data)
 	if (keycode == L)
 		player->rota_right = true;
 	if (keycode == ESC)
-	{
 		clean(data);
-		exit(EXIT_SUCCESS);
-	}
 	return (0);
 }
 

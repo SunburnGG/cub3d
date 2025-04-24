@@ -6,7 +6,7 @@
 /*   By: dkittaya <dkittaya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/28 18:36:22 by dkittaya          #+#    #+#             */
-/*   Updated: 2025/04/11 21:10:14 by dkittaya         ###   ########.fr       */
+/*   Updated: 2025/04/24 23:18:34 by dkittaya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 # define WIDTH 1280
 # define HEIGHT 720
 # define COLS 15
-# define ROWS 10
+# define ROWS 13
 
 # define FOV 66
 # define BLOCK 64
@@ -170,7 +170,7 @@ char		**get_map(void);
 void		free_map(char **map);
 
 // CLEANING
-void		clean(t_data *data);
+int			clean(t_data *data);
 
 // ERROR
 void		ft_error(t_data *data, char *str);
